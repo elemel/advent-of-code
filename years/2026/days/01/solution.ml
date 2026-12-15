@@ -1,24 +1,25 @@
 let () =
   let ids = In_channel.input_lines In_channel.stdin
-    |> List.map int_of_string in
+    |> List.map int_of_string
+  in
+
   let counts = Hashtbl.create 64 in
 
   List.iter
     (fun id ->
-      let prev = Hashtbl.find_opt counts id
-        |> Option.value ~default:0 in
+      let prev = Hashtbl.find_opt counts id |> Option.value ~default:0 in
       Hashtbl.replace counts id (prev + 1))
     ids;
 
   let sorted_ids =
     Hashtbl.to_seq_keys counts
     |> List.of_seq
-    |> List.sort
-      (fun a b ->
-        Int.compare (Hashtbl.find counts a) (Hashtbl.find counts b))
+    |> List.sort (fun a b ->
+      Int.compare (Hashtbl.find counts a) (Hashtbl.find counts b))
   in
 
-  let take_3 = function
+  let take_3 lst =
+    match lst with
     | a :: b :: c :: _ -> (a, b, c)
     | _ -> failwith "Fewer than 3 unique IDs"
   in
